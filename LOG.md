@@ -15,3 +15,4 @@
 | 2026-11-27 | Feed | Oferta | Black Friday da barbearia: 30 dias grátis. Sem cartão. Sem pegadinha. | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=6143796834059239512 |
 | 2026-11-28 | Feed | Dor (sem linha no calendário; pilar mais abaixo da meta no mês) | Cliente sumiu. Você não viu. (CTA: comente QUERO) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=51125802533931707 |
 | 2026-11-29 | Feed | Fundador (adaptado: sem conversas reais citadas) | 3 perguntas para você. (faltas, dia vazio, comissão) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=8174605138025465854 |
+| 2026-11-30 | Feed | Dor | Comissão na calculadora todo mês? (CTA: comente QUERO) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-5935795438503178911 |
