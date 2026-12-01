@@ -10,16 +10,16 @@
 .notch{position:absolute;left:50%;top:28px;width:140px;height:40px;margin-left:-70px;border-radius:20px;background:#0A0A0A;z-index:9}
 .glare{position:absolute;inset:0;border-radius:68px;background:linear-gradient(125deg,rgba(255,255,255,.18),transparent 35%,transparent 70%,rgba(255,255,255,.08));pointer-events:none;z-index:8}
 .cnt{position:absolute;left:90px;top:170px;font-family:IM;font-size:30px;letter-spacing:.3em;color:#8C8C8C}
-.ticket{position:absolute;left:110px;right:110px;top:600px;border-radius:44px;background:#0A0A0A;color:#EFEFEF;padding:50px 54px 30px;box-shadow:0 60px 140px rgba(0,0,0,.35)}
+.ticket{position:absolute;left:110px;right:110px;top:680px;border-radius:44px;background:#0A0A0A;color:#EFEFEF;padding:50px 54px 30px;box-shadow:0 60px 140px rgba(0,0,0,.35)}
 .ticket .hd{font-family:IM;font-size:26px;letter-spacing:.34em;color:#8C8C8C;margin-bottom:20px}
 .trow{position:relative;height:104px;display:flex;align-items:center;border-top:2px solid #232323}
 .trow .k{font-family:IM;font-size:32px;color:#8C8C8C;width:230px}
 .trow .v{position:relative;font-family:IDB;font-size:50px;letter-spacing:-.02em;text-transform:uppercase}
 .trow .v b{position:absolute;left:-.08em;right:-.08em;top:.06em;bottom:.02em;background:#EFEFEF;transform:scaleX(0)}
 .tck{position:absolute;right:54px;top:40px;width:90px;height:90px;border-radius:50%;background:#EFEFEF;display:flex;align-items:center;justify-content:center}
-.symmask{position:absolute;left:440px;top:330px;width:200px;height:300px;overflow:hidden}
+.symmask{position:absolute;left:440px;top:560px;width:200px;height:300px;overflow:hidden}
 </style></head><body><div id="stage"></div>
-<script src="lib.js"></script><script src="fx4.js"></script>
+<script src="lib.js"></script><script src="fx4.js"></script><script src="warp.js"></script>
 <script>
 const TOTAL=18;const st=document.getElementById('stage');
 // ===== S1
@@ -43,10 +43,10 @@ const TR=[['Serviço','Corte masculino'],['Barbeiro','Rafael'],['Dia','Qua, 02/1
 // ===== S3
 const S3=$('div','layer bg-dark',st);const bk3=bokeh(S3,14,13,false);
 const M3=marker(S3,['Pelo link da','barbearia.','24 horas.'],{x:84,y:520,size:120,color:'#EFEFEF',box:'#EFEFEF'});
-const sm=$('div','symmask',S3);const sym=$('img','',sm);sym.src='a3/simbolo-branco.png';css(sym,{position:'absolute',left:'30px',top:'30px',width:'140px',mixBlendMode:'screen'});
-const nm=$('div','logo-name',S3,'BARBERFY');css(nm,{position:'absolute',left:0,right:0,top:'580px',textAlign:'center',fontSize:'34px'});
-const M4=marker(S3,['Sua barbearia','ainda não tem?'],{x:0,y:720,size:92,color:'#EFEFEF',box:'#EFEFEF'});M4.box.style.left='50%';M4.box.style.transform='translateX(-50%)';M4.ls.forEach(l=>l.r.style.margin='0 auto .06em');
-const sub3=$('div','sub',S3,'Mande este vídeo para ela.');css(sub3,{top:'960px',textAlign:'center',color:'#BDBDBD'});
+const sm=$('div','symmask',S3);const sym=$('img','',sm);sym.src='a3/simbolo-transp.png';css(sym,{position:'absolute',left:'30px',top:'30px',width:'140px'});
+const nm=$('div','logo-name',S3,'BARBERFY');css(nm,{position:'absolute',left:0,right:0,top:'810px',textAlign:'center',fontSize:'34px'});
+const M4=marker(S3,['Sua barbearia','ainda não tem?'],{x:0,y:950,size:92,color:'#EFEFEF',box:'#EFEFEF'});M4.box.style.left='50%';M4.box.style.transform='translateX(-50%)';M4.ls.forEach(l=>l.r.style.margin='0 auto .06em');
+const sub3=$('div','sub',S3,'Mande este vídeo para ela.');css(sub3,{top:'1190px',textAlign:'center',color:'#BDBDBD'});
 const lk=leak(st);grainInit(st);const bar=$('div','bar',st);
 const seq=[['book2',3.1,'none'],['bk-servico',4.45,'fade'],['bk-prof',5.1,'up'],['bk-data',6.85,'left'],['bk-dia',7.85,'fade'],['bk-dia2',8.45,'up'],['bk-hora2',9.35,'fade']];
 // alvos (css do app): [t_on, t_off, cx, cy, w, h]
@@ -100,4 +100,5 @@ window.TIMELINE={total:TOTAL,music:{start:0},events:[
 {type:'whoosh',t:8.45,d:.45},{type:'mark',t:8.6},{type:'focus',t:8.9},{type:'tick',t:9.3},{type:'whoosh',t:10.0,d:.7},{type:'hit',t:10.2},
 {type:'mark',t:10.45},{type:'mark',t:10.59},{type:'mark',t:10.73},{type:'mark',t:10.87},{type:'tick',t:11.0},{type:'riser',t:10.7,d:.9},
 {type:'zoom',t:11.5},{type:'hit',t:11.55},{type:'mark',t:11.75},{type:'mark',t:11.91},{type:'mark',t:12.07},{type:'whoosh',t:13.8,d:.6},{type:'logo',t:14.1},{type:'mark',t:15.1},{type:'mark',t:15.26}]};
+installWarp([[1.0,2.75,1.4],[3.5,9.9,1.3],[11.0,11.3,4.0],[12.6,13.6,1.6],[16.2,17.4,1.8]],1.08);
 </script></body></html>

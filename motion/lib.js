@@ -22,7 +22,7 @@ function grainInit(stage) {
   const c = $('canvas', 'grain', stage); c.width = 360; c.height = 640; grainCtx = c.getContext('2d');
   grainBuf = grainCtx.createImageData(360, 640);
 }
-function grain(t, alpha) {
+function grain(t, alpha) { if (window.__T != null) t = window.__T;
   let s = Math.floor(t * 30) * 7919 + 13; const d = grainBuf.data;
   for (let i = 0; i < d.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const v = (s >> 16) & 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
   grainCtx.putImageData(grainBuf, 0, 0); grainCtx.canvas.style.opacity = alpha;

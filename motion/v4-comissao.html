@@ -8,7 +8,7 @@
 .cardwrap{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 70px 140px rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.12)}
 .typ{position:absolute;background:#fff;font-family:IR;color:#0A0A0A;display:flex;align-items:center;border-radius:6px;z-index:30}
 .caret{display:inline-block;width:3px;height:30px;background:#0A0A0A;margin-left:3px}
-.bars{position:absolute;left:90px;right:90px;top:900px}
+.bars{position:absolute;left:90px;right:90px;top:1040px}
 .brow{position:relative;height:150px;margin-bottom:34px}
 .brow .nm{font-family:IB;font-size:38px;color:#0A0A0A}.brow .nm small{font-family:IM;font-size:30px;color:#8C8C8C;margin-left:12px}
 .brow .trk{position:absolute;left:0;right:0;top:62px;height:64px;border-radius:16px;background:#DADADA;overflow:hidden}
@@ -16,13 +16,13 @@
 .brow .val{position:absolute;right:0;top:0;font-family:IDB;font-size:42px;color:#0A0A0A;letter-spacing:-.02em}
 .dcard{position:absolute;left:170px;width:740px;transform-style:preserve-3d}
 .dcard img{display:block;width:100%;border-radius:24px;box-shadow:0 50px 100px rgba(0,0,0,.5)}
-.cap{position:absolute;left:0;right:0;top:1640px;text-align:center;font-family:IB;font-size:46px;color:#EFEFEF}
+.cap{position:absolute;left:0;right:0;top:1560px;text-align:center;font-family:IB;font-size:46px;color:#EFEFEF}
 .cap small{font-family:IM;color:#8C8C8C;margin-left:14px}
 .sym4{position:absolute;left:470px;top:420px;width:140px;mix-blend-mode:screen}
-.symmask{position:absolute;left:440px;top:390px;width:200px;height:300px;overflow:hidden}
-.cta4{position:absolute;left:50%;top:1300px;font-family:IB;font-size:48px;padding:28px 64px;border-radius:999px;background:#EFEFEF;color:#0A0A0A;white-space:nowrap;overflow:hidden}
+.symmask{position:absolute;left:440px;top:460px;width:200px;height:300px;overflow:hidden}
+.cta4{position:absolute;left:50%;top:1370px;font-family:IB;font-size:48px;padding:28px 64px;border-radius:999px;background:#EFEFEF;color:#0A0A0A;white-space:nowrap;overflow:hidden}
 </style></head><body><div id="stage"></div>
-<script src="lib.js"></script><script src="fx4.js"></script>
+<script src="lib.js"></script><script src="fx4.js"></script><script src="warp.js"></script>
 <script>
 const TOTAL=20;const st=document.getElementById('stage');
 // ===== S1 escuro
@@ -42,9 +42,9 @@ const C=cursor(S2);
 const demo2=$('div','demo',S2,'Tela real do app · dados de demonstração');
 // ===== S3 claro: odômetro e barras
 const S3=$('div','layer bg-light',st);S3.style.background='#E6E6E6';const bk3=bokeh(S3,10,19,true);
-const lab3=$('div','label',S3,'A pagar ao Rafael no mês');css(lab3,{top:'420px',left:0,right:0,textAlign:'center'});
-const O=odometer(S3,'R$ 1.215,00',168);O.box.style.top='490px';
-const sub3=$('div','sub',S3,'50% de R$ 2.430,00');css(sub3,{top:'700px',textAlign:'center',color:'#2E2E2E',fontFamily:'IM',fontSize:'40px'});
+const lab3=$('div','label',S3,'A pagar ao Rafael no mês');css(lab3,{top:'560px',left:0,right:0,textAlign:'center'});
+const O=odometer(S3,'R$ 1.215,00',168);O.box.style.top='630px';
+const sub3=$('div','sub',S3,'50% de R$ 2.430,00');css(sub3,{top:'840px',textAlign:'center',color:'#2E2E2E',fontFamily:'IM',fontSize:'40px'});
 const bars=$('div','bars',S3);const BD=[['Rafael','50%',1215],['Diego','45%',987.75],['Lucas','40%',554]].map(([n,p,v])=>{const r=$('div','brow',bars,`<div class="nm">${n}<small>${p}</small></div><div class="val"></div><div class="trk"><div class="fill"></div></div>`);return {r,v,val:r.querySelector('.val'),fill:r.querySelector('.fill')}});
 BD.forEach(b=>b.fill.style.width=(b.v/1215*100)+'%');
 const demo3=$('div','demo',S3,'Dados de demonstração');
@@ -55,10 +55,10 @@ const dc=[['c-lucas','Lucas','40%'],['c-diego','Diego','45%'],['c-rafael','Rafae
 const cap=$('div','cap',S4);
 // ===== S5 escuro: assinatura
 const S5=$('div','layer bg-dark',st);const bk5=bokeh(S5,12,31,false);
-const sm=$('div','symmask',S5);const sym=$('img','sym4',sm);sym.src='a3/simbolo-branco.png';css(sym,{left:'30px',top:'30px'});
-const nm=$('div','logo-name',S5,'BARBERFY');css(nm,{position:'absolute',left:0,right:0,top:'640px',textAlign:'center',fontSize:'34px'});
-const M5=marker(S5,['R$ 29,90','tudo incluso.'],{x:0,y:760,size:104,color:'#EFEFEF',box:'#EFEFEF'});M5.box.style.left='50%';
-const sub5=$('div','sub',S5,'30 dias grátis. Sem cartão.');css(sub5,{top:'1060px',textAlign:'center',color:'#BDBDBD'});
+const sm=$('div','symmask',S5);const sym=$('img','sym4',sm);sym.src='a3/simbolo-transp.png';css(sym,{left:'30px',top:'30px',mixBlendMode:'normal'});
+const nm=$('div','logo-name',S5,'BARBERFY');css(nm,{position:'absolute',left:0,right:0,top:'640px',textAlign:'center',fontSize:'34px'});nm.style.top='710px';
+const M5=marker(S5,['R$ 29,90','tudo incluso.'],{x:0,y:830,size:104,color:'#EFEFEF',box:'#EFEFEF'});M5.box.style.left='50%';
+const sub5=$('div','sub',S5,'30 dias grátis. Sem cartão.');css(sub5,{top:'1130px',textAlign:'center',color:'#BDBDBD'});
 const cta=$('div','cta4',S5,'Comente QUERO');const ctaS=sheen(cta);
 const lk=leak(st);grainInit(st);const bar=$('div','bar',st);
 // holofote: [t, x, y, w, h, texto, lx, ly, alinhamento]
@@ -112,7 +112,7 @@ window.render=function(t){
     const f=tw(t,14.6,15.1,E.inOut3)+tw(t,15.5,16.0,E.inOut3);
     const depth=[2,1,0];// índice de profundidade de cada card (lucas fundo)
     dc.forEach((d,i)=>{const z=depth[i];const dist=Math.abs(z-f);const ent=sp4(t,13.6+i*.12,1.1);
-      const y=640+ (2-z)*-60;const x=(z-1)*-110;const zz=(z-2)*-260+f*200;
+      const y=730+(2-z)*-40;const x=(z-f)*-80;const zz=(z-2)*-260+f*200;
       css(d.c,{top:y+'px',opacity:clamp(ent*2)*(1-Math.max(0,f-z-.4)),filter:`blur(${dist*9}px)`,transform:`perspective(2200px) translate3d(${x+(1-ent)*200*(z-1)}px,${(1-ent)*300}px,${-zz}px) rotateY(${-8+z*6}deg) rotateX(4deg)`,zIndex:10-z})});
     const nm_=['Rafael','Diego','Lucas'][Math.round(f)],pc=['50%','45%','40%'][Math.round(f)];cap.innerHTML=`${nm_}<small>comissão de ${pc}</small>`;
     const cf=Math.abs(f-Math.round(f));cap.style.opacity=tw(t,14.0,14.3)*(1-cf*2.5);
@@ -137,4 +137,6 @@ window.TIMELINE={total:TOTAL,music:{start:0},events:[
 {type:'whoosh',t:11.2,pan:-.5,d:.5},{type:'whoosh',t:11.42,pan:0,d:.5},{type:'whoosh',t:11.64,pan:.5,d:.5},{type:'data',t:11.3,d:1.2},
 {type:'zoom',t:13.3},{type:'mark',t:13.7},{type:'mark',t:13.86},{type:'focus',t:14.6},{type:'focus',t:15.5},
 {type:'riser',t:15.3,d:1.3},{type:'whoosh',t:16.45,d:.8},{type:'logo',t:16.9},{type:'mark',t:17.8},{type:'mark',t:17.96},{type:'tick',t:18.7},{type:'tick',t:19.1}]};
+// mais tempo de leitura: tudo 8% mais lento e pausas onde há texto para ler
+installWarp([[1.0,2.7,1.8],[3.9,4.6,1.6],[5.7,6.5,1.8],[7.0,7.6,2.0],[8.0,8.6,2.2],[10.95,11.15,2.5],[12.6,13.2,2.5],[14.2,14.6,2.0],[15.1,15.5,2.0],[16.0,16.3,2.0],[19.2,19.5,4.0]],1.08);
 </script></body></html>
