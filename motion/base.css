@@ -55,3 +55,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0A0A}
 .piece{position:absolute;left:0;top:0;transform-origin:center;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.22);overflow:hidden}
 .piece img{display:block;width:100%}
 .ghost{filter:blur(4px);pointer-events:none}
+.mk{position:absolute;font-family:IDB;text-transform:uppercase;line-height:1.02;letter-spacing:-.02em}
+.mk-ln{position:relative;display:block;width:max-content;padding:0 .08em;margin-bottom:.06em}
+.mk-t{position:relative;z-index:1}
+.mk-b{position:absolute;left:0;top:.02em;right:0;bottom:-.02em;z-index:2;transform:scaleX(0)}
+.bk{position:absolute;left:0;top:0;border-radius:18%}
+.spot{position:absolute;border-radius:22px;box-shadow:0 0 0 3000px rgba(10,10,10,.62),0 0 0 4px #EFEFEF,0 0 40px 8px rgba(255,255,255,.35);pointer-events:none;z-index:25}
+.spot-lb{position:absolute;z-index:26;font-family:IB;font-size:40px;color:#0A0A0A;background:#EFEFEF;padding:18px 30px;border-radius:18px;white-space:nowrap}
+.odo{position:absolute;left:0;right:0;text-align:center;font-family:IDB;font-variant-numeric:tabular-nums;font-feature-settings:'tnum';letter-spacing:-.03em;line-height:1;white-space:nowrap;color:#0A0A0A}
+.odo-w{display:inline-block;height:1em;overflow:hidden;vertical-align:top;padding:0 .005em}
+.odo-c{display:inline-flex;flex-direction:column}
+.odo-d{display:block;height:1em;line-height:1}
+.odo-s{display:inline-block}
+.sheen{position:absolute;top:-20%;left:0;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none;mix-blend-mode:soft-light;z-index:5}
+.leak{position:absolute;left:-200px;top:300px;width:1500px;height:1300px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,.25) 50%,transparent);mix-blend-mode:screen;pointer-events:none;z-index:46;filter:blur(40px)}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);filter:blur(20px)}
