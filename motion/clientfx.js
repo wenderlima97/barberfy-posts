@@ -1,0 +1,6 @@
+const {SHOP}=require('./mock');
+const oh={};for(const d of ['monday','tuesday','wednesday','thursday','friday'])oh[d]={open:'09:00',close:'19:00',closed:false};oh.saturday={open:'09:00',close:'17:00',closed:false};oh.sunday={closed:true};
+const shop={id:SHOP,name:'Barbearia Norte & Sul',address:'Rua das Palmeiras, 432 — Centro, São Paulo - SP',phone:'(11) 99876-5432',opening_hours:oh,
+ services:[{id:'s1',name:'Corte Masculino',description:'Corte clássico ou moderno',price:45,duration:30,active:true},{id:'s2',name:'Barba Completa',description:'Toalha quente e finalização',price:35,duration:25,active:true},{id:'s3',name:'Combo Corte + Barba',description:'Corte e barba',price:70,duration:50,active:true}],
+ barbers:[{id:'b1',user_id:'u1',specialty:'Cortes clássicos',display_name:'Rafael',avatar_url:null,working_hours:null,profiles:{full_name:'Rafael Mendes'}},{id:'b2',user_id:'u2',specialty:'Degradê e fade',display_name:'Lucas',avatar_url:null,working_hours:null,profiles:{full_name:'Lucas Almeida'}},{id:'b3',user_id:'u3',specialty:'Barbas e bigode',display_name:'Bruno',avatar_url:null,working_hours:null,profiles:{full_name:'Bruno Carvalho'}}]};
+module.exports={user_roles:[{role:'client'}],public_barbershops:[shop],'rpc:barber_busy_slots':[{scheduled_at:new Date(new Date().setHours(10,0,0,0)).toISOString(),duration:30}],loyalty_cards:[],loyalty_settings:[]};

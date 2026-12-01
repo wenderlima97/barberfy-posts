@@ -1,0 +1,16 @@
+const {chromium}=require('playwright');const {install,SHOP}=require('./mock');const fx=require('./clientfx');
+const HIDE=`(()=>{for(const el of document.querySelectorAll('body *')){const s=getComputedStyle(el);if(s.position==='fixed'){const r=el.getBoundingClientRect();if(r.right>innerWidth-120&&r.bottom>innerHeight-120&&r.width<140)el.style.display='none'}}})()`;
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
+await install(p,{fixtures:fx});await p.goto('http://127.0.0.1:8080/book-appointment?barbershop='+SHOP);await p.waitForTimeout(3500);
+await p.evaluate(HIDE);await p.waitForTimeout(300);await p.screenshot({path:'shots/book2.png'});
+const s=async n=>{await p.waitForTimeout(900);await p.evaluate(HIDE);await p.screenshot({path:'shots/'+n+'.png'});console.log(n)};
+await p.getByText('Corte Masculino').first().click();await s('bk-servico');
+await p.getByText('Rafael').first().click();await p.waitForTimeout(500);
+await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));await s('bk-prof');
+await p.getByRole('button',{name:'Continuar'}).click();await p.waitForTimeout(1200);await s('bk-data');
+await p.evaluate(()=>window.scrollTo(0,0));await s('bk-data');await p.locator('button').filter({hasText:/QUARTA/i}).first().click();
+await p.waitForTimeout(1500);await p.evaluate(()=>window.scrollTo(0,0));await s('bk-dia');await p.evaluate(()=>window.scrollTo(0,330));await s('bk-dia2');
+await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));await s('bk-horarios');
+await p.getByText('14:00').first().click();await p.waitForTimeout(600);await s('bk-hora');await p.evaluate(()=>window.scrollTo(0,330));await s('bk-hora2');
+const btns=await p.locator('button').allInnerTexts();console.log(btns.filter(t=>t.trim()).slice(-8).join(' | '));
+await b.close()})();

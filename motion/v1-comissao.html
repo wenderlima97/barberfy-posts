@@ -1,0 +1,130 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.calc{position:absolute;font-family:'DejaVu Sans Mono',monospace;color:#2E2E2E;white-space:nowrap}
+.pill{position:absolute;left:90px;display:flex;align-items:center;gap:26px;padding:26px 40px;border-radius:28px;background:#161616;border:2px solid #2E2E2E;font-family:IB;font-size:52px;color:#EFEFEF}
+.pill b{font-family:IDB;font-size:60px;color:#0A0A0A;background:#EFEFEF;border-radius:18px;padding:6px 20px}
+.typ{position:absolute;background:#fff;font-family:IR;color:#0A0A0A;display:flex;align-items:center;border-radius:6px}
+.caret{display:inline-block;width:2px;height:30px;background:#0A0A0A;margin-left:2px}
+.uline{position:absolute;height:14px;background:#EFEFEF;left:90px;transform-origin:left center}
+</style></head><body><div id="stage"></div>
+<script src="lib.js"></script>
+<script>
+const TOTAL=22;const st=document.getElementById('stage');
+// ===== camadas
+const L1=$('div','layer bg-dark',st);const g1=$('div','grid',L1);const gl1=$('div','glow',L1);
+const calcs=[['50% × 2.430,00',120,330,64],['45% × 2.195,00',520,1380,58],['40% × 1.385,00',40,1560,70],['= ?',760,300,120],['÷ 7 dias',600,1720,54],['R$ 272,50 ?',60,1200,52]].map(([s,x,y,f])=>{const e=$('div','calc',L1,s);css(e,{left:x+'px',top:y+'px',fontSize:f+'px'});return e});
+const lab1=$('div','label',L1,'Dono de barbearia');lab1.style.top='600px';
+const T1=makeTitle(L1,['Comissão na','calculadora','todo mês?']);css(T1.box,{top:'660px',fontSize:'128px'});
+const ul=$('div','uline',L1);ul.style.top='1050px';
+const T2=makeTitle(L1,['Barbeiro','por barbeiro.']);css(T2.box,{top:'430px',fontSize:'126px'});
+const pills=[['Rafael','50%'],['Diego','45%'],['Lucas','40%']].map(([n,p],i)=>{const e=$('div','pill',L1,`<span>${n}</span><b>${p}</b>`);e.style.top=(860+i*190)+'px';return e});
+const sub2=$('div','sub',L1,'Um percentual para cada um.<br>E você refazendo a conta.');css(sub2,{top:'1460px',color:'#BDBDBD'});
+
+const L3=$('div','layer bg-light',st);const g3=$('div','grid',L3);const gl3=$('div','glow',L3);
+const lab3=$('div','label',L3,'Na Barberfy');lab3.style.top='190px';
+const T3=makeTitle(L3,['Defina o %','de cada um.']);css(T3.box,{top:'250px',fontSize:'136px'});
+const K=900/1464;const card3=$('div','card',L3);css(card3,{left:'90px',top:'760px',width:'900px'});
+$('img','shot',card3).src='assets/c-rafael.png';
+const typ=$('div','typ',card3);css(typ,{left:'76px',top:'341px',width:'137px',height:'49px',paddingLeft:'16px',fontSize:'29px'});
+const R3a=ring(card3,71,336,146,58,14,'#0A0A0A',5);
+const R3b=ring(card3,47,441,395,163,16,'#0A0A0A',5);
+const R3c=ring(card3,458,441,396,163,16,'#0A0A0A',5);
+const C3=cursor(card3);
+const demo3=$('div','demo',L3,'Tela real do app · dados de demonstração');
+
+const L4=$('div','layer bg-light',st);const g4=$('div','grid',L4);const gl4=$('div','glow',L4);
+const lab4=$('div','label',L4,'Automático');lab4.style.top='190px';
+const T4=makeTitle(L4,['Quanto pagar','a cada um.']);css(T4.box,{top:'250px',fontSize:'118px'});
+const cs=$('div','card',L4);css(cs,{left:'60px',top:'800px',width:'960px'});$('img','shot',cs).src='assets/pagar-semana.png';
+const cm=$('div','card',L4);css(cm,{left:'60px',top:'1100px',width:'960px'});$('img','shot',cm).src='assets/pagar-mes.png';
+const R4a=ring(cs,4,4,952,232,26,'#0A0A0A',6),R4b=ring(cm,4,4,952,232,26,'#0A0A0A',6);
+const sub4=$('div','sub',L4,'Na semana e no mês.<br>Sem papel, sem calculadora.');css(sub4,{top:'1450px',color:'#2E2E2E'});
+const demo4=$('div','demo',L4,'Tela real do app · dados de demonstração');
+
+const L5=$('div','layer bg-light',st);const g5=$('div','grid',L5);const gl5=$('div','glow',L5);
+const T5=makeTitle(L5,['Cada barbeiro','com a sua','conta.']);css(T5.box,{top:'200px',fontSize:'114px'});
+const fan=['c-diego','c-lucas','c-rafael'].map(n=>{const c=$('div','card',L5);css(c,{left:'220px',top:'960px',width:'640px'});$('img','shot',c).src='assets/'+n+'.png';return c});
+const demo5=$('div','demo',L5,'Tela real do app · dados de demonstração');
+
+const L6=$('div','layer bg-dark',st);const g6=$('div','grid',L6);const gl6=$('div','glow',L6);
+const sym=$('img','',L6);sym.src='assets/simbolo-branco.png';css(sym,{position:'absolute',left:'470px',top:'330px',width:'140px',mixBlendMode:'screen'});
+const nm=$('div','logo-name',L6,'BARBERFY');css(nm,{position:'absolute',left:0,right:0,top:'540px',textAlign:'center',fontSize:'36px'});
+const T6=makeTitle(L6,['R$ 29,90','Tudo incluso.']);css(T6.box,{top:'700px',fontSize:'112px',textAlign:'center',left:'40px',right:'40px'});
+const sub6=$('div','sub',L6,'30 dias grátis. Sem cartão.');css(sub6,{top:'980px',textAlign:'center',color:'#BDBDBD'});
+const cta=$('div','chip light',L6,'Comente QUERO');css(cta,{top:'1160px',left:'50%',fontSize:'48px',padding:'26px 56px',fontFamily:'IB'});
+
+const wipes=[0,1,2].map(()=>$('div','wipe',st));
+const flash=$('div','flash',st);
+grainInit(st);
+const bar=$('div','bar',st);
+
+function bars(t,t0,color){wipes.forEach((w,i)=>{const p=tw(t,t0+i*.07,t0+i*.07+.62,E.inOut3);css(w,{background:color,left:'-400px',width:'1880px',height:'760px',top:'0px',transform:`translateY(${lerp(2300,-2700,p)}px) rotate(-14deg)`,display:(p>0&&p<1)?'':'none'})})}
+function bgAnim(t,grid,glow,s){grid.style.transform=`translate(${(t*18)%108}px,${(t*30)%108}px)`;css(glow,{left:(-160+Math.sin(t*.6+s)*260)+'px',top:(300+Math.cos(t*.45+s)*420)+'px'})}
+
+window.render=function(t){
+  // ===== cena 1 e 2 (escuro)
+  show(L1,t<5.5);
+  if(t<5.5){bgAnim(t,g1,gl1,0);
+    calcs.forEach((c,i)=>{const p=tw(t,.1+i*.12,.9+i*.12);css(c,{opacity:(p*.9)*(1-tw(t,4.9,5.3)),transform:`translateY(${(1-p)*80-t*22}px)`,filter:`blur(${i%2?3:0}px)`})});
+    lab1.style.opacity=tw(t,.05,.4)*(1-tw(t,2.75,2.95));
+    animTitle(T1,t,.15,.07,.5,2.75);
+    const pu=t>1.55&&t<1.9?Math.sin((t-1.55)/.35*Math.PI)*.035:0;T1.box.style.transform=`scale(${1+pu})`;T1.box.style.transformOrigin='left center';
+    css(ul,{width:'560px',transform:`scaleX(${tw(t,1.25,1.6,E.out5)*(1-tw(t,2.75,2.95))})`});
+    show(T1.box,t<3.2);show(T2.box,t>3);
+    animTitle(T2,t,3.1,.08,.5,5.05);
+    pills.forEach((e,i)=>{const p=tw(t,3.45+i*.14,3.95+i*.14,E.back);const q=tw(t,5.0+i*.04,5.3+i*.04,E.in3);css(e,{opacity:clamp(p*3)*(1-q),transform:`translateX(${(1-p)*900-q*300}px) rotate(${(1-p)*6}deg)`})});
+    const s2=tw(t,4.25,4.7);css(sub2,{opacity:s2*(1-tw(t,5,5.25)),transform:`translateY(${(1-s2)*30}px)`});
+  }
+  if(t<11)bars(t,5.1,'#EFEFEF');
+  // ===== cena 3
+  show(L3,t>=5.4&&t<10.9);
+  if(t>=5.4&&t<10.9){bgAnim(t,g3,gl3,1);
+    lab3.style.opacity=tw(t,5.55,5.9)*(1-tw(t,10.2,10.4));animTitle(T3,t,5.6,.07,.5,10.2);
+    const e=tw(t,5.75,6.55,E.out5);
+    const z=tw(t,6.85,7.55,E.inOut3)*(1-tw(t,8.75,9.35,E.inOut3));
+    const sc=1+z*.85;const fx=144,fy=365;const dx=(540-(90+fx))*z,dy=(1320-(760+fy))*z;
+    const thr=tw(t,10.35,10.85,E.in3);
+    css(card3,{transformOrigin:`${fx}px ${fy}px`,opacity:e*(1-thr),filter:thr>0?`blur(${thr*14}px)`:'none',
+      transform:`perspective(2200px) translate(${dx}px,${dy+(1-e)*520}px) scale(${sc*(0.86+.14*e)*(1+thr*2.2)}) rotateX(${(1-e)*28+Math.sin(t*1.1)*2*(1-z)}deg) rotateY(${Math.sin(t*.8)*4*(1-z)}deg)`});
+    const tt=t<8.1?'':(t<8.32?'':(t<8.55?'5':'50'));const blink=Math.floor(t*3)%2===0;
+    typ.innerHTML=tt+(t>8.05&&t<9.2&&blink?'<span class="caret"></span>':'');typ.style.opacity=t>8.05?1:0;
+    animCursor(C3,t,[[7.3,720,620],[8.0,150,372],[8.4,150,372]],[8.05]);
+    animRing(R3a,t,8.15,8.6,9.0);animRing(R3b,t,9.3,9.75,10.2);animRing(R3c,t,9.55,10.0,10.2);
+    demo3.style.opacity=tw(t,6.2,6.6)*(1-tw(t,10.2,10.4));
+  }
+  flash.style.opacity=Math.max(0,1-Math.abs(t-10.72)/.16)*.85;
+  // ===== cena 4
+  const push=tw(t,13.65,14.15,E.inOut3);
+  show(L4,t>=10.65&&t<14.2);
+  if(t>=10.65&&t<14.2){bgAnim(t,g4,gl4,2);L4.style.transform=`translateX(${-push*1080}px)`;
+    lab4.style.opacity=tw(t,10.75,11.1);animTitle(T4,t,10.8,.07,.5);
+    [[cs,11.05,-1],[cm,11.25,1]].forEach(([c,t0,s])=>{const p=tw(t,t0,t0+.7,E.out5);css(c,{opacity:clamp(p*2),transform:`perspective(2000px) translateX(${s*(1-p)*700}px) rotateY(${s*(1-p)*-35+Math.sin(t*.9+s)*2}deg) rotateX(${Math.cos(t*.7)*2}deg) scale(${1+ (t>11.9&&t<12.3&&s<0?Math.sin((t-11.9)/.4*Math.PI)*.04:0)+(t>12.2&&t<12.6&&s>0?Math.sin((t-12.2)/.4*Math.PI)*.04:0)})`})});
+    animRing(R4a,t,11.85,12.3);animRing(R4b,t,12.15,12.6);
+    const s4=tw(t,12.6,13.0);css(sub4,{opacity:s4,transform:`translateY(${(1-s4)*30}px)`});demo4.style.opacity=tw(t,11.4,11.8);
+  }
+  // ===== cena 5
+  show(L5,t>=13.65&&t<17.4);
+  if(t>=13.65&&t<17.4){bgAnim(t,g5,gl5,3);L5.style.transform=`translateX(${(1-push)*1080}px)`;
+    animTitle(T5,t,14.05,.07,.5,16.7);
+    const conf=[[-250,-10,14.25],[250,10,14.4],[0,0,14.6]];
+    fan.forEach((c,i)=>{const [x,r,t0]=conf[i];const p=tw(t,t0,t0+.8,E.out5);const q=tw(t,16.75,17.1,E.in3);
+      css(c,{opacity:clamp(p*2),transform:`perspective(2000px) translate(${x*p}px,${(1-p)*900+(i==2?40:0)+Math.sin(t*1.2+i)*10 - q*400}px) rotate(${r*p}deg) rotateX(${(1-p)*30}deg) scale(${i==2?1.08:.95})`})});
+    demo5.style.opacity=tw(t,14.6,15)*(1-tw(t,16.7,16.9));
+  }
+  if(t>=11)bars(t,16.75,'#0A0A0A');
+  // ===== cena 6
+  show(L6,t>=17.1);
+  if(t>=17.1){bgAnim(t,g6,gl6,4);
+    const s=tw(t,17.3,17.9,E.back);css(sym,{opacity:clamp(s*2),transform:`scale(${.5+.5*s}) rotate(${(1-s)*-20}deg)`,filter:`blur(${(1-s)*12}px)`});
+    nm.style.opacity=tw(t,17.7,18.1);nm.style.letterSpacing=(.9-.48*tw(t,17.7,18.4))+'em';
+    animTitle(T6,t,17.95,.08,.55);
+    const u=tw(t,18.7,19.1);css(sub6,{opacity:u,transform:`translateY(${(1-u)*30}px)`});
+    const c=tw(t,19.2,19.7,E.back);const pl=t>19.7?1+Math.sin((t-19.7)*5)*.03:1;css(cta,{opacity:clamp(c*2),transform:`translateX(-50%) scale(${c*pl})`});
+    L6.style.opacity=1-tw(t,21.5,22);
+  }
+  bar.style.width=(t/TOTAL*1080)+'px';
+  grain(t,t<5.4||t>17?.10:.06);
+};
+window.TIMELINE={total:TOTAL,scenes:[{start:0},{start:3.1},{start:5.4},{start:10.65},{start:13.9},{start:17.1}],
+ events:[{type:'title',t:.2},{type:'k',t:1.3},{type:'bar',t:1.3},{type:'title',t:3.1},{type:'b',t:3.5},{type:'b',t:3.64},{type:'b',t:3.78},{type:'sub',t:4.3},{type:'scene',t:5.25},{type:'title',t:5.6},{type:'bar',t:6.85},{type:'b',t:8.05},{type:'k',t:8.35},{type:'k',t:8.55},{type:'sub',t:9.3},{type:'sub',t:9.55},{type:'scene',t:10.55},{type:'title',t:10.8},{type:'b',t:11.85},{type:'b',t:12.15},{type:'scene',t:13.75},{type:'b',t:14.3},{type:'b',t:14.45},{type:'b',t:14.65},{type:'scene',t:16.9},{type:'lg',t:17.35},{type:'title',t:17.95},{type:'cta',t:19.25}]};
+</script></body></html>
