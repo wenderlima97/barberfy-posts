@@ -18,3 +18,4 @@
 | 2026-11-30 | Feed | Dor | Comissão na calculadora todo mês? (CTA: comente QUERO) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-5935795438503178911 |
 | 2026-12-01 | Feed | Gestão (sem linha no calendário; pilar mais abaixo da meta no mês) | Marque o próximo antes dele sair. | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=7495449233103799887 |
 | 2026-12-02 | Feed | Oferta | R$ 29,90. Tudo incluso. (preço novo; CTA: comente QUERO) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=1057140020179846275 |
+| 2026-12-03 | Reel | reels/2026-12-03-reel-comissao.mp4 | Metricool uuid 7008051562201301589, 10h |
