@@ -36,7 +36,8 @@ const T3=makeTitle(L3,['Pelo link da','barbearia.','24 horas.']);css(T3.box,{top
 const sym=$('img','',L3);sym.src='assets/simbolo-branco.png';css(sym,{position:'absolute',left:'480px',top:'1060px',width:'120px',mixBlendMode:'screen'});
 const nm=$('div','logo-name',L3,'BARBERFY');css(nm,{position:'absolute',left:0,right:0,top:'1240px',textAlign:'center',fontSize:'34px'});
 const sub3=$('div','sub',L3,'Sua barbearia ainda não tem?<br>Mande este vídeo para ela.');css(sub3,{top:'1380px',textAlign:'center',color:'#BDBDBD'});
-const wipes=[0,1,2].map(()=>$('div','wipe',st));grainInit(st);const bar=$('div','bar',st);
+const wipes=[0,1,2].map(()=>$('div','wipe',st));grainInit(st);fxInit(st);window.FX={shake:[.2,2.95,13.0,14.45],glitch:[.2,13.0,14.45],punch:[4.1,5.75,6.6,7.9,9.7,10.5],streak:[2.45,10.2,12.4]};
+const PL1=particles(L1,26,3);const PL3=particles(L3,26,4);const bar=$('div','bar',st);
 
 function bars(t,t0,color){wipes.forEach((w,i)=>{const p=tw(t,t0+i*.07,t0+i*.07+.62,E.inOut3);css(w,{background:color,left:'-400px',width:'1880px',height:'760px',top:'0px',transform:`translateY(${lerp(2300,-2700,p)}px) rotate(-14deg)`,display:(p>0&&p<1)?'':'none'})})}
 function bgAnim(t,grid,glow,s){grid.style.transform=`translate(${(t*18)%108}px,${(t*30)%108}px)`;css(glow,{left:(-160+Math.sin(t*.6+s)*260)+'px',top:(300+Math.cos(t*.45+s)*420)+'px'})}
@@ -79,7 +80,13 @@ window.render=function(t){
     nm.style.opacity=tw(t,14.7,15.1);nm.style.letterSpacing=(.9-.48*tw(t,14.7,15.4))+'em';
     const u=tw(t,15.4,15.9);css(sub3,{opacity:u,transform:`translateY(${(1-u)*30}px)`});
     L3.style.opacity=1-tw(t,17.5,18);}
-  bar.style.width=(t/TOTAL*1080)+'px';grain(t,t<3||t>12.9?.10:.05);
+  bar.style.width=(t/TOTAL*1080)+'px';{animParticles(PL1,t);animParticles(PL3,t);}postFX(t);grain(t,t<3||t>12.9?.10:.05);
 };
-window.TIMELINE={total:TOTAL,scenes:[{start:0},{start:2.9},{start:13.0}],events:[{type:'title',t:.2},{type:'scene',t:2.7},{type:'bar',t:3.0},{type:'b',t:4.1},{type:'sub',t:4.75},{type:'b',t:5.75},{type:'b',t:6.6},{type:'sub',t:6.7},{type:'b',t:7.9},{type:'sub',t:8.55},{type:'b',t:9.7},{type:'cta',t:10.45},{type:'scene',t:12.6},{type:'title',t:13.0},{type:'lg',t:14.45},{type:'sub',t:15.4}]};
+const _tk=(T,t0,st)=>T.words.map((w,i)=>({type:'tick',t:t0+i*st+.12,pan:((i%3)-1)*.4}));
+window.TIMELINE={total:TOTAL,music:{start:.15,bpm:140},events:[
+{type:'impact',t:.2},{type:'glitch',t:.2},..._tk(T1,.15,.08),{type:'swell',t:2.85,d:1.0},{type:'whoosh',t:2.8,d:.7},{type:'stop',t:2.95},{type:'impact',t:2.95},
+{type:'tap',t:4.1},{type:'tick',t:4.8},{type:'whoosh',t:4.85,d:.45},{type:'tap',t:5.75},{type:'tap',t:6.6},{type:'whoosh',t:6.8,d:.45,pan:.5},{type:'tick',t:6.75},
+{type:'tap',t:7.9},{type:'whoosh',t:8.65,d:.45},{type:'tick',t:8.6},{type:'tap',t:9.7},{type:'whoosh',t:10.4,d:.5},{type:'ding',t:10.5},{type:'tick',t:10.9},
+{type:'riser',t:11.1,d:1.4},{type:'whoosh',t:12.65,d:.7},{type:'stop',t:13.0},{type:'impact',t:13.0},{type:'glitch',t:13.0},..._tk(T3,13.0,.08),
+{type:'braam',t:14.45},{type:'tick',t:15.45}]};
 </script></body></html>

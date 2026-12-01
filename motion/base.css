@@ -19,7 +19,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0A0A}
 .label{position:absolute;left:90px;font-family:IM;font-size:30px;letter-spacing:.34em;color:#8C8C8C;text-transform:uppercase;white-space:nowrap}
 .ttl{position:absolute;left:84px;right:60px;font-family:IDB;text-transform:uppercase;font-size:150px;line-height:.92;letter-spacing:-.035em}
 .ttl .ln{display:block;white-space:nowrap}
-.ttl .m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .03em .06em 0;margin-right:.18em}
+.ttl .m{display:inline-block;overflow:hidden;vertical-align:top;padding:.24em .08em .16em .08em;margin:-.24em .1em -.16em -.08em}
 .ttl .w{display:inline-block;will-change:transform}
 .sub{position:absolute;left:90px;right:90px;font-family:ISB;font-size:46px;line-height:1.25}
 .card{position:absolute;transform-style:preserve-3d}
@@ -37,3 +37,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0A0A}
 .flash{position:absolute;inset:0;background:#fff;z-index:45;pointer-events:none}
 .num{position:absolute;font-family:IDB;letter-spacing:-.03em;white-space:nowrap}
 .logo-name{font-family:IR;letter-spacing:.42em;padding-left:.42em}
+
+.streak{position:absolute;top:-400px;width:260px;height:2800px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);z-index:44;pointer-events:none;mix-blend-mode:overlay;transform-origin:center}
+.ptc{position:absolute;width:14px;height:14px;background:#EFEFEF;pointer-events:none}
+.bg-light .ptc{background:#0A0A0A}

@@ -55,7 +55,8 @@ const cta=$('div','chip light',L6,'Comente QUERO');css(cta,{top:'1160px',left:'5
 
 const wipes=[0,1,2].map(()=>$('div','wipe',st));
 const flash=$('div','flash',st);
-grainInit(st);
+grainInit(st);fxInit(st);window.FX={shake:[.2,3.1,10.72,17.35],glitch:[.2,1.55,3.1,10.6,17.95,19.25],punch:[1.3,3.55,3.69,3.83,8.05,11.9,12.2,14.75,19.25],streak:[5.0,13.6,16.6]};
+const PL1=particles(L1,26,3);const PL6=particles(L6,26,4);
 const bar=$('div','bar',st);
 
 function bars(t,t0,color){wipes.forEach((w,i)=>{const p=tw(t,t0+i*.07,t0+i*.07+.62,E.inOut3);css(w,{background:color,left:'-400px',width:'1880px',height:'760px',top:'0px',transform:`translateY(${lerp(2300,-2700,p)}px) rotate(-14deg)`,display:(p>0&&p<1)?'':'none'})})}
@@ -123,8 +124,17 @@ window.render=function(t){
     L6.style.opacity=1-tw(t,21.5,22);
   }
   bar.style.width=(t/TOTAL*1080)+'px';
-  grain(t,t<5.4||t>17?.10:.06);
+  {animParticles(PL1,t);animParticles(PL6,t);}postFX(t);grain(t,t<5.4||t>17?.10:.06);
 };
-window.TIMELINE={total:TOTAL,scenes:[{start:0},{start:3.1},{start:5.4},{start:10.65},{start:13.9},{start:17.1}],
- events:[{type:'title',t:.2},{type:'k',t:1.3},{type:'bar',t:1.3},{type:'title',t:3.1},{type:'b',t:3.5},{type:'b',t:3.64},{type:'b',t:3.78},{type:'sub',t:4.3},{type:'scene',t:5.25},{type:'title',t:5.6},{type:'bar',t:6.85},{type:'b',t:8.05},{type:'k',t:8.35},{type:'k',t:8.55},{type:'sub',t:9.3},{type:'sub',t:9.55},{type:'scene',t:10.55},{type:'title',t:10.8},{type:'b',t:11.85},{type:'b',t:12.15},{type:'scene',t:13.75},{type:'b',t:14.3},{type:'b',t:14.45},{type:'b',t:14.65},{type:'scene',t:16.9},{type:'lg',t:17.35},{type:'title',t:17.95},{type:'cta',t:19.25}]};
+const _tk=(T,t0,st)=>T.words.map((w,i)=>({type:'tick',t:t0+i*st+.12,pan:((i%3)-1)*.4}));
+window.TIMELINE={total:TOTAL,music:{start:.15,bpm:140},events:[
+{type:'impact',t:.2},{type:'glitch',t:.2},..._tk(T1,.15,.07),{type:'whoosh',t:1.3,d:.4},{type:'tick',t:1.3},
+{type:'swell',t:3.1,d:1.0},{type:'stop',t:3.1},{type:'impact',t:3.1},{type:'glitch',t:3.12},
+{type:'tap',t:3.55,pan:-.35},{type:'tap',t:3.69,pan:0},{type:'tap',t:3.83,pan:.35},{type:'tick',t:4.3},
+{type:'whoosh',t:5.3,d:.7},..._tk(T3,5.6,.07),{type:'whoosh',t:7.0,d:.6},{type:'tap',t:8.05},{type:'type',t:8.33},{type:'type',t:8.56},
+{type:'whoosh',t:8.95,d:.5,up:false},{type:'tick',t:9.35},{type:'tick',t:9.6},
+{type:'swell',t:10.72,d:1.2},{type:'impact',t:10.72},..._tk(T4,10.8,.07),{type:'whoosh',t:11.25,d:.5,pan:-.6},{type:'whoosh',t:11.45,d:.5,pan:.6},
+{type:'tap',t:11.9},{type:'tap',t:12.2},{type:'whoosh',t:13.95,d:.6,pan:.5},..._tk(T5,14.05,.07),
+{type:'tap',t:14.4,pan:-.4},{type:'tap',t:14.55,pan:.4},{type:'tap',t:14.75},{type:'riser',t:15.3,d:1.6},{type:'whoosh',t:17.0,d:.7},
+{type:'stop',t:17.35},{type:'braam',t:17.35},{type:'glitch',t:17.95},..._tk(T6,17.95,.08),{type:'tick',t:18.75},{type:'ding',t:19.25}]};
 </script></body></html>
