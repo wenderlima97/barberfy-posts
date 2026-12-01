@@ -6,6 +6,7 @@ function installWarp(segs, base) {
   while (c < CT - 1e-9) { o += rate(c + dt / 2) * dt; c += dt; C.push(c); O.push(o); }
   const outOf = cc => O[Math.min(O.length - 1, Math.max(0, Math.round(cc / dt)))];
   const compOf = t => { let lo = 0, hi = O.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (O[m] < t) lo = m + 1; else hi = m; } return C[lo]; };
+  window.__outOf = outOf; window.__compOf = compOf;
   const R = window.render; const TOT = O[O.length - 1];
   window.render = t => { window.__T = t; R(compOf(t)); const b = document.querySelector('.bar'); if (b) b.style.width = (t / TOT * 1080) + 'px'; };
   window.TIMELINE.events.forEach(e => { const t0 = e.t; e.t = +outOf(t0).toFixed(3); if (e.d) e.d = +(outOf(t0 + e.d) - outOf(t0)).toFixed(3); });

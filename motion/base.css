@@ -70,3 +70,4 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0A0A}
 .sheen{position:absolute;top:-20%;left:0;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none;mix-blend-mode:soft-light;z-index:5}
 .leak{position:absolute;left:-200px;top:300px;width:1500px;height:1300px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,.25) 50%,transparent);mix-blend-mode:screen;pointer-events:none;z-index:46;filter:blur(40px)}
 .shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);filter:blur(20px)}
+.bub .dt{display:inline-block;width:16px;height:16px;border-radius:50%;background:currentColor;margin:0 6px}
