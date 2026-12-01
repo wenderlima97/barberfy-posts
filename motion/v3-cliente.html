@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.bub{position:absolute;max-width:640px;padding:30px 40px;border-radius:40px;font-family:ISB;font-size:44px;line-height:1.2;white-space:nowrap}
+.bub.me{right:90px;background:#EFEFEF;color:#0A0A0A;border-bottom-right-radius:12px}
+.bub.they{left:90px;background:#2E2E2E;color:#EFEFEF;border-bottom-left-radius:12px}
+.dotsb{position:absolute;left:90px;padding:34px 40px;border-radius:40px;background:#2E2E2E;display:flex;gap:14px;border-bottom-left-radius:12px}
+.dotsb i{width:18px;height:18px;border-radius:50%;background:#8C8C8C;display:block}
+.phone{position:absolute;left:280px;top:760px;width:520px;height:1125px;border-radius:74px;background:#0A0A0A;padding:16px;box-shadow:0 60px 120px rgba(0,0,0,.28)}
+.scr{position:relative;width:488px;height:1093px;border-radius:60px;overflow:hidden;background:#fff}
+.scr img{position:absolute;left:0;top:0;width:488px}
+.notch{position:absolute;left:50%;top:26px;width:130px;height:36px;margin-left:-65px;border-radius:18px;background:#0A0A0A;z-index:9}
+.ticket{position:absolute;left:90px;right:90px;top:140px;height:540px;border-radius:44px;background:#0A0A0A;color:#EFEFEF;padding:44px 50px;box-shadow:0 40px 100px rgba(0,0,0,.25);transform-origin:50% 50%}
+.ticket .hd{font-family:IM;font-size:26px;letter-spacing:.34em;color:#8C8C8C;text-transform:uppercase}
+.trow{position:absolute;left:50px;right:50px;height:92px;display:flex;align-items:center;border-top:2px solid #232323}
+.trow .k{font-family:IM;font-size:32px;color:#8C8C8C;width:250px}
+.trow .v{position:relative;flex:1;font-family:IDB;font-size:52px;letter-spacing:-.02em;text-transform:uppercase}
+.trow .ph{position:absolute;left:0;top:50%;height:22px;margin-top:-11px;border-radius:11px;background:#232323}
+.tck{position:absolute;right:50px;top:40px;width:86px;height:86px;border-radius:50%;background:#EFEFEF;display:flex;align-items:center;justify-content:center}
+.fl{position:absolute;left:0;top:0;transform-origin:0 0;z-index:40;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.fl img{display:block;width:100%}
+.stamp{position:absolute;left:50%;top:740px;font-family:IDB;font-size:60px;text-transform:uppercase;letter-spacing:-.01em;color:#0A0A0A;white-space:nowrap}
+.sq{position:absolute;left:0;top:0;width:18px;height:18px;background:#EFEFEF}
+</style></head><body><div id="stage"></div>
+<script src="lib.js"></script><script src="fx3.js"></script>
+<script>
+const TOTAL=18;const st=document.getElementById('stage');
+const A=$('div','layer bg-dark',st);const bA=blobs(A,3,true);
+const TA=letters(A,['Marcar sem','mandar','mensagem.'],{left:'84px',top:'260px',fontSize:'126px',color:'#EFEFEF'});
+const bubs=[['me','Tem horário hoje à tarde?',.55,900],['they','Só às 16h.',1.35,1050],['me','E amanhã cedo?',1.75,1200]].map(([w,tx,t0,y])=>{const b=$('div','bub '+w,A,tx);b.style.top=y+'px';return {b,t0,w}});
+const dots=$('div','dotsb',A,'<i></i><i></i><i></i>');dots.style.top='1350px';
+// ===== B
+const B=$('div','layer bg-light',st);const bB=blobs(B,3,false);
+const tk=$('div','ticket',B,'<div class="hd">Seu horário</div><div class="tck"><svg width="46" height="46" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#0A0A0A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="100" id="ck"/></svg></div>');
+const ck=tk.querySelector('#ck');ck.style.strokeDasharray='100 100';const tck=tk.querySelector('.tck');
+const vals=['Corte masculino','Rafael','Qua, 02/12','14:00'];const keys=['Serviço','Barbeiro','Dia','Horário'];
+const trs=keys.map((kk,i)=>{const r=$('div','trow',tk,`<div class="k">${kk}</div><div class="v"><div class="ph"></div></div>`);r.style.top=(150+i*92)+'px';const v=r.querySelector('.v');const ph=r.querySelector('.ph');ph.style.width=(140+((i*97)%120))+'px';const L=letters(v,[vals[i]],{left:0,top:'-26px',fontSize:'50px',color:'#EFEFEF'});return {r,v,ph,L}});
+const ph=$('div','phone',B);const scr=$('div','scr',ph);$('div','notch',scr);
+const imgs={};['book2','bk-servico','bk-prof','bk-data','bk-dia','bk-dia2','bk-hora2'].forEach(n=>{const i=$('img','',scr);i.src='a3/'+n+'.png';imgs[n]=i});
+const KS=488/390,OX=296,OY=776;const C=cursor(B);
+// peças que saem do celular: [arquivo, toque, cx, cy(css), w(css), h(css), linha]
+const flyDef=[['k-corte',4.0,195,368,358,108,0],['k-rafael',5.6,195,485,358,83,1],['k-quarta',7.6,145,391,70,83,2],['k-hora',9.2,195,497,104,52,3]];
+const flies=flyDef.map(d=>{const e=$('div','fl',B);$('img','',e).src='a3/'+d[0]+'.png';e.style.width=(d[4]*KS)+'px';return {e,d}});
+const stamp=$('div','stamp',B,'Horário escolhido.');
+const demoB=$('div','demo',B,'Tela real · dados de demonstração');css(demoB,{bottom:'auto',top:'712px'});
+// ===== C
+const Cl=$('div','layer bg-dark',st);const bC=blobs(Cl,3,true);
+const tp1=tape(Cl,'24 horas • Pelo link da barbearia • Sem mensagem •',false);
+const tp2=tape(Cl,'Serviço • Barbeiro • Dia • Horário •',true);tp2.w.style.background='#2E2E2E';
+const sqs=[];for(let i=0;i<28;i++)sqs.push($('div','sq',Cl));
+const sym=$('img','',Cl);sym.src='a3/simbolo-branco.png';css(sym,{position:'absolute',left:'475px',top:'380px',width:'130px',mixBlendMode:'screen'});
+const nm=$('div','logo-name',Cl,'BARBERFY');css(nm,{position:'absolute',left:0,right:0,top:'590px',textAlign:'center',fontSize:'34px'});
+const TC=letters(Cl,['Sua barbearia','ainda não tem?'],{left:0,right:0,top:'760px',fontSize:'100px',color:'#EFEFEF',textAlign:'center'});
+const subC=$('div','sub',Cl,'Mande este vídeo para ela.');css(subC,{top:'1020px',textAlign:'center',color:'#BDBDBD'});
+grainInit(st);fxInit(st);const bar=$('div','bar',st);
+window.FX={shake:[],glitch:[],punch:[4.0,5.6,6.4,7.6,9.2,10.55],streak:[]};
+const rnd=(i,s)=>{const x=Math.sin(i*127.1+s*311.7)*43758.5453;return x-Math.floor(x)};
+const seq=[['book2',2.7,'none'],['bk-servico',4.05,'fade'],['bk-prof',4.7,'up'],['bk-data',6.5,'left'],['bk-dia',7.65,'fade'],['bk-dia2',8.25,'up'],['bk-hora2',9.25,'fade']];
+window.render=function(t){
+  show(A,t<3.4);
+  if(t<3.4){animBlobs(bA,t);animLetters(TA,t,.1,.028,'rise',2.35);
+    bubs.forEach(({b,t0,w},i)=>{const a=sp(t,t0,.8);const q=tw(t,2.3+i*.05,2.8+i*.05,E.in3);css(b,{opacity:clamp((t-t0)/.15),transform:`translate(${q*(w=='me'?1:-1)*1200}px,${(1-a)*80}px) scale(${.6+.4*a}) rotate(${q*(w=='me'?12:-12)}deg)`,transformOrigin:w=='me'?'100% 100%':'0 100%'})});
+    const dv=t>.95&&t<1.35;const dq=tw(t,2.3,2.8,E.in3);css(dots,{opacity:(dv||t>2.0&&t<2.3)?1:0,transform:`translateX(${-dq*1200}px)`});
+    [...dots.children].forEach((d,i)=>d.style.transform=`translateY(${Math.sin(t*12-i*.8)*8}px)`);
+  }
+  show(B,t>=2.6&&t<11.9);
+  if(t>=2.6&&t<11.9){reveal(B,t,2.6,3.3,540,1100);animBlobs(bB,t,1);
+    // ticket
+    const ta=sp(t,2.9,1);const fin=tw(t,9.95,10.6,E.inOut3);
+    css(tk,{opacity:clamp((t-2.9)/.2),transform:`translateY(${(1-ta)*-200+fin*330}px) scale(${(.9+.1*ta)*(1+fin*.06)}) rotateX(${(1-ta)*30}deg)`});
+    trs.forEach((r,i)=>{const land=flyDef[i][1]+.75;r.ph.style.opacity=1-tw(t,land-.05,land+.15);animLetters(r.L,t,land,.02);});
+    ck.style.strokeDashoffset=100-tw(t,10.45,10.85,E.inOut3)*100;css(tck,{transform:`scale(${sp(t,10.35,.8)})`});
+    // celular
+    const pa=sp(t,2.95,1.1,6,4.5);const pout=tw(t,9.9,10.5,E.in3);
+    css(ph,{transform:`perspective(2400px) translateY(${(1-pa)*900+pout*1300}px) rotateY(${Math.sin(t*.8)*5}deg) rotateX(${(1-pa)*25+Math.cos(t*.6)*2}deg)`});
+    seq.forEach(([n,t0,ty],i)=>{const im=imgs[n];const nx=seq[i+1];const vis=t>=t0&&(!nx||t<nx[1]+.45);im.style.display=vis?'':'none';if(!vis)return;const p=tw(t,t0,t0+.42,E.out5);
+      let tr='',o=1;if(ty=='fade')o=p;if(ty=='up')tr=`translateY(${(1-p)*500}px)`;if(ty=='left')tr=`translateX(${(1-p)*488}px)`;im.style.zIndex=i;im.style.opacity=o;im.style.transform=tr});
+    const phY=(1-pa)*900+pout*1300;
+    animCursor(C,t,[[3.5,700,1500],[3.95,OX+195*KS,OY+368*KS],[5.15,OX+195*KS,OY+485*KS],[5.55,OX+195*KS,OY+485*KS],[6.0,OX+330*KS,OY+782*KS],[6.35,OX+330*KS,OY+782*KS],[7.1,OX+145*KS,OY+391*KS],[7.55,OX+145*KS,OY+391*KS],[8.7,OX+195*KS,OY+497*KS],[9.15,OX+195*KS,OY+497*KS]],[4.0,5.6,6.4,7.6,9.2]);
+    // peças voando até o ticket
+    flies.forEach(({e,d},i)=>{const [f,t0,cx,cy,w,h,row]=d;trail(e,tt=>{const p=clamp((tt-t0-.05)/.7);const ee=E.inOut3(p);
+      const sx=OX+(cx-w/2)*KS,sy=OY+(cy-h/2)*KS;const tx=90+300,ty=140+(1-ta)*-200+150+row*92+10;
+      const x=lerp(sx,tx,ee),y=lerp(sy,ty,ee)-Math.sin(ee*Math.PI)*260;const s=lerp(1,.35,ee)*(1+Math.sin(ee*Math.PI)*.25);
+      return {transform:`translate(${x}px,${y}px) scale(${s}) rotate(${Math.sin(ee*Math.PI)*-8}deg)`,opacity:p>0&&p<1?1-tw(tt,t0+.62,t0+.77):0,trail:Math.sin(ee*Math.PI)}},t,5,.025)});
+    const sa=sp(t,10.55,.9);css(stamp,{opacity:clamp((t-10.55)/.2),transform:`translateX(-50%) translateY(${330}px) scale(${sa}) rotate(${(1-sa)*-10}deg)`});
+    demoB.style.opacity=tw(t,3.3,3.7)*(1-tw(t,9.8,10.1));
+  }
+  show(Cl,t>=11.3);
+  if(t>=11.3){reveal(Cl,t,11.3,12.0,540,700);animBlobs(bC,t,2);
+    animTape(tp1,t,820,-9,240,11.6,14.1,1);animTape(tp2,t,1260,7,-190,11.8,14.2,-1);
+    sqs.forEach((q,i)=>{const p=tw(t,14.0+i*.012,14.85+i*.012,E.inOut3);const sx=rnd(i,4)*1080,sy=rnd(i,5)*1920;const ang=i/28*Math.PI*2;const ex=540+Math.cos(ang)*60-9,ey=450+Math.sin(ang)*90-9;
+      css(q,{transform:`translate(${lerp(sx,ex,p)}px,${lerp(sy,ey,p)}px) rotate(${(1-p)*360}deg) scale(${1-tw(t,14.85,15.2)})`,opacity:t>13.95?1:0})});
+    const s=sp(t,14.9,1);css(sym,{opacity:clamp((t-14.9)/.2),transform:`scale(${.4+.6*s})`,filter:`blur(${(1-clamp((t-14.9)/.4))*10}px)`});
+    nm.style.opacity=tw(t,15.2,15.6);nm.style.letterSpacing=(1-.58*tw(t,15.2,16))+'em';
+    animLetters(TC,t,15.4,.025);const u=tw(t,16.3,16.7);css(subC,{opacity:u,transform:`translateY(${(1-u)*30}px)`});
+    Cl.style.opacity=1-tw(t,17.5,18);
+  }
+  bar.style.width=(t/TOTAL*1080)+'px';postFX(t);grain(t,.05);
+};
+window.TIMELINE={total:TOTAL,music:{start:0},events:[
+{type:'air',t:.1},{type:'shimmer',t:.15},{type:'bubble',t:.55,pan:.4},{type:'bubble',t:1.35,pan:-.4},{type:'bubble',t:1.75,pan:.4},
+{type:'swish',t:2.35,d:.8},{type:'bloom',t:2.6},{type:'shimmer',t:2.95},
+{type:'glass',t:4.0},{type:'swirl',t:4.05,d:.75},{type:'pluck',t:4.8,n:0},{type:'swish',t:4.75,d:.4},
+{type:'glass',t:5.6},{type:'swirl',t:5.65,d:.75},{type:'pluck',t:6.4,n:1},{type:'glass',t:6.4},{type:'swish',t:6.55,d:.45,pan:.5},
+{type:'glass',t:7.6},{type:'swirl',t:7.65,d:.75},{type:'pluck',t:8.4,n:2},{type:'swish',t:8.3,d:.4},
+{type:'glass',t:9.2},{type:'swirl',t:9.25,d:.75},{type:'pluck',t:10.0,n:3},{type:'swish',t:10.0,d:.7,up:false},{type:'chime',t:10.45},{type:'sparkle',t:10.6},
+{type:'bloom',t:11.3},{type:'swish',t:11.45,d:.9},{type:'swish',t:11.65,d:.7,pan:-.6},{type:'swish',t:11.85,d:.7,pan:.6},{type:'rise',t:12.7,d:1.4},
+{type:'swish',t:14.1,d:.8},{type:'swirl',t:14.0,d:.9},{type:'bell',t:14.95},{type:'shimmer',t:15.4},{type:'pluck',t:16.3,n:5}]};
+</script></body></html>
