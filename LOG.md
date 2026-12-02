@@ -28,3 +28,12 @@
 | 2026-12-09 | Reel 33 s (motion v7) | Produto | Cliente remarca sozinho | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=1972216642970929339 |
 | 2026-12-09 18h | Trial Reel | Produto | Remarcar (gancho: quantas vezes por dia alguém pede pra remarcar?) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-2553559883946375527 |
 | 2026-12-10 | Feed | Produto | Seu barbeiro sabe quanto vai receber? (ganhos do barbeiro) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=7041187249394764494 |
+| 2026-12-11 | Reel 33 s (motion v8) | Produto | Caixa do dia: o dinheiro do dia bateu? | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=5068813808463728207 |
+| 2026-12-12 | Carrossel 7 | Gestão | 3 mensagens para o cliente sumido (30, 60, 90 dias) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=3829442978716864460 |
+| 2026-12-13 | Feed | Oferta | Indique e ganhe 1 mês grátis | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-7507291534319596318 |
+| 2026-12-14 | Reel 34 s (motion v8) | Produto | Aviso no celular: cliente marcou às 11 da noite? | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=9103847611983087161 |
+| 2026-12-14 18h | Trial Reel | Produto | Aviso (gancho: você corta, a agenda enche) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=1618295629461342867 |
+| 2026-12-15 | Carrossel 6 | Gestão | Antes de subir o preço, 3 perguntas | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-7689612981502851498 |
+| 2026-12-16 | Reel 33 s (motion v8) | Produto | Área do barbeiro: quem é o das 14h? | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-1640267974536900813 |
+| 2026-12-16 18h | Trial Reel | Produto | Barbeiro (gancho: barbeiro perguntando toda hora?) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=5721128229490608859 |
+| 2026-12-17 | Feed | Produto | Faltou de novo? Ficha do cliente e não compareceu | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-7125355292031300721 |
