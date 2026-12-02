@@ -19,3 +19,12 @@
 | 2026-12-01 | Feed | Gestão (sem linha no calendário; pilar mais abaixo da meta no mês) | Marque o próximo antes dele sair. | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=7495449233103799887 |
 | 2026-12-02 | Feed | Oferta | R$ 29,90. Tudo incluso. (preço novo; CTA: comente QUERO) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=1057140020179846275 |
 | 2026-12-03 | Reel | Produto | Comissão por barbeiro, motion v6 (legenda sem nomes e sem preço) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=7008051562201301589 |
+| 2026-12-04 | Reel 34 s (motion v7) | Produto | Relatórios: qual é o dia mais fraco da sua barbearia | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-7971352437021325111 |
+| 2026-12-05 | Carrossel 7 | Gestão | 5 sinais de que a sua agenda perde dinheiro | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-9134744262036799196 |
+| 2026-12-06 | Feed | Engajamento | Terça com a cadeira vazia. O que você faz? (enquete) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=5788099569010167670 |
+| 2026-12-07 | Reel 33 s (motion v7) | Produto | Bloqueios: vai fechar no Natal? | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-1767646098729187343 |
+| 2026-12-07 18h | Trial Reel | Produto | Bloqueios (gancho: cliente marcou no dia em que você fecha?) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=2846331421723544480 |
+| 2026-12-08 | Carrossel 6 | Gestão | Horário extra em dezembro (3 passos) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=2077670364599176334 |
+| 2026-12-09 | Reel 33 s (motion v7) | Produto | Cliente remarca sozinho | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=1972216642970929339 |
+| 2026-12-09 18h | Trial Reel | Produto | Remarcar (gancho: quantas vezes por dia alguém pede pra remarcar?) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-2553559883946375527 |
+| 2026-12-10 | Feed | Produto | Seu barbeiro sabe quanto vai receber? (ganhos do barbeiro) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=7041187249394764494 |
