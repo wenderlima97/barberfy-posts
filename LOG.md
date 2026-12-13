@@ -44,3 +44,11 @@
 | 2026-12-24 | Reel 26 s (motion v9) | Descomplicado | Tudo incluso: quanto custa liberar o caixa? (+ YouTube 12h: https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-7432435062550278374) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-8659435106644701207 |
 | 2026-12-24 18h | Trial Reel | Descomplicado | Tudo incluso (gancho: sistema bom não cobra por recurso) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=-747886567715025174 |
 | 2026-12-26 | Reel 30 s (motion v9) | Descomplicado | Completo: agenda, caixa e comissão num lugar só (+ YouTube 12h: https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=4945946597045061424) | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=3150786251599790980 |
+
+### Ajuste da agenda até 15/01 (13/12/2026, aprovado pelo Wender)
+Limite do plano grátis do Metricool: 20 posts publicados por mês no Instagram. Dezembro fecha em 20 (14 publicados + 14, 16, 18, 19, 22 e 26/12 às 10h).
+Viraram rascunho no Metricool (nada apagado): IG 13, 15 e 17/12 18h, IG 21 e 23/12 10h, YouTube Shorts 18, 20, 22, 24 e 26/12.
+Movidos para janeiro às 10h: carrossel reajuste (04/01), reel contratou mais um barbeiro (06/01), reel quanto custa liberar o caixa (08/01), arte faltas (09/01).
+
+| 2026-12-19 | Carrossel 6 | Gestão | Checklist da semana de Natal | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=3996387513947931387 |
+| 2027-01-02 | Carrossel 7 | Descomplicado | 5 perguntas antes de escolher um sistema | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=1520685781157888894 |
