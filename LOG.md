@@ -52,3 +52,4 @@ Movidos para janeiro às 10h: carrossel reajuste (04/01), reel contratou mais um
 
 | 2026-12-19 | Carrossel 6 | Gestão | Checklist da semana de Natal | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=3996387513947931387 |
 | 2027-01-02 | Carrossel 7 | Descomplicado | 5 perguntas antes de escolher um sistema | https://app.metricool.com/planner/calendar?blogId=8156243&openWithPostUuid=1520685781157888894 |
+| 2026-12-15 | Feed (manual, NÃO agendado) | Produto | Quanto ficou para a barbearia hoje? (caixa do dia; proposta do calendário, aguarda aprovação) | sem vaga no Metricool (limite de 20 em dezembro) |
